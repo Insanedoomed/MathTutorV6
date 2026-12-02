@@ -1,9 +1,9 @@
 /*****************************************************************************************************************************************************
-Program: MathTutorV4
-Programmers: Jacob Karsky and Brayden Tolle
-Date: 11/13/2026
+Program: MathTutorV6
+Programmers: Brayden Tolle
+Date: 12/2/2026
 Section 3: 12:00
-Github Repo:https://github.com/Insanedoomed/MathTutorV5
+Github Repo:https://github.com/Insanedoomed/MathTutorV6
 Description: A wizard/magic themed math tutor for children
 
 * Displays the intro featuring ASCII art and jokes

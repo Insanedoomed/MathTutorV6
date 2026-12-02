@@ -39,8 +39,7 @@ total questions, correct answer, incorrect answer, and percentage for correct an
 - Level range to make random go up by 10 or down by 10
 
 ## Maintainers
-[@Insanedoomed](https://github.com/Insanedoomed) Brayden Tolle  
-[@JacobKarsky](https://github.com/BarnabasHtoo) Jacob Karsky
+[@Insanedoomed](https://github.com/Insanedoomed) Brayden Tolle
 
 ## New Concepts Used
 - Using 2D Vector to produce the summary report at the end.
