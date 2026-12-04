@@ -84,7 +84,7 @@ int main() {
 
         getline(cin, userInput); // Clears user input
 
-        userInput = AskToPlayAgain(userName);
+        userInput = YesNoQuestion(userName + "Would you like a other question?");
     } while (userInput == "y" || userInput == "yes"); // User's answer to the yes or no
 
 

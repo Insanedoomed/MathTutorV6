@@ -35,7 +35,7 @@ vector<int> GenerateRandomQuestions(int mathLevel);// Prototype: Generates rando
 int GetNumericValue();// Prototype: Handles user error. such as typing a character instead of a letter.
 bool GiveThreeAttempts(const string &userName, vector<int> &question,int questionNumber);// Prototype: Allows for 3 attempts for each question
 void CheckForLevelRangeChange(int &totalCorrect, int &totalIncorrect, int &mathLevel, int &levelRange);// Prototype: Determines if you will level down or not
-string AskToPlayAgain(string userName);// Prototype: A while true loop that asks if you want to play again if yes then it loops if no it ends
+string YesNoQuestion(string question);// Prototype: A while true loop that asks if you want to play again if yes then it loops if no it ends
 void DisplaySummaryReport(const vector<vector<int>> &questions);// Prototype: A basic summaryReport of questions and attempts and answers.
 
 #endif// MATHTUTOR_H

@@ -123,7 +123,7 @@ int GetNumericValue() {
 //* Params: string user's name
 // *Return: user's input (y, yes, n, no)
 // ********************************************************************************************************************
-string AskToPlayAgain(string userName) {
+string YesNoQuestion(string question) {
     string userInput = "?";
     while (true) {
         cout << TEXT_COLOR << "Would you like another question, Apprentice? (y=yes/n=no)" << RESET_COLOR << endl;
