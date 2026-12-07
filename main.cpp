@@ -33,7 +33,6 @@ using namespace std; //sets standard namespace
 int main() {
 
     EnableAnsiColors(); // must run first, before any input or output
-
     srand(time(0)); // Seed first; used to randomize the numeric operator (+,-,*,/)
 
     // used to store all the questions for a summary report
@@ -58,12 +57,27 @@ int main() {
 
     userName = GetUserName(); // Gets the username
 
+    try {
+        mathLevel = LoadPreviousGame(userName, questions); // asks to load; returns the level to resume at
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
+    LevelRange = mathLevel * LEVEL_RANGE; // keep the number range in step with the loaded level
+    oldLevel = mathLevel; // so the level-change check doesn't think the level just changed
+
 
     // start of loop
     do {
         questionNumber++; // adds 1 to each question in a level
 
-        currentQuestion = GenerateRandomQuestions(mathLevel); // current question's data: level, numbers, operator, answer, attempts used
+        try {
+            currentQuestion = GenerateRandomQuestions(mathLevel); // current question's data: level, numbers, operator, answer, attempts used
+        } catch (runtime_error &e) {
+            cout << endl;
+            cout << e.what() << endl;
+            break; // no question was made, so leave the loop instead of asking it
+        }
 
         isCorrect = GiveThreeAttempts(userName, currentQuestion, questionNumber); // current isCorrect data: userName, currentQuestion, questionNumber
 
@@ -86,6 +100,7 @@ int main() {
         getline(cin, userInput); // Clears user input
 
         userInput = YesNoQuestion(userName + ", would you like another question");
+
     } while (userInput == "y" || userInput == "yes"); // User's answer to the yes or no
 
 

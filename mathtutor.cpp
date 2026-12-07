@@ -426,9 +426,8 @@ vector<int> GenerateRandomQuestions(int mathLevel) {
 
         default: // should never happen
             cout << "Invalid question type: " << static_cast<int>(mathType) << endl;
-            cout << "Program ended with an error -1" << endl;
             cout << "Please report this error to Brayden Tolle or Barnabas Htoo" << endl;
-            exit(-1);
+            throw runtime_error("Invalid Math Type: " + to_string(static_cast<int>(mathType)));
     }
     return {mathLevel, leftNum, mathSymbol, rightNum, correctAns};
 } // end of GenerateRandomQuestions
@@ -495,3 +494,58 @@ void SaveCurrentGame(string userName, const vector<vector<int> >& allQuestions) 
     cout << "" << allQuestions.size() << " questions saved to " << FILE_NAME << endl;
     cout << "Game saved successfully." << endl;
 } // end of SaveCurrentGame
+
+//*********************************************************************************************************************
+//* Asks the user if they want to load their previous game, then reads FILE_NAME into the 2D vector
+//* Params: string userName, vector<vector<int> >& allQuestions (filled in by this function)
+//* Return: the math level to resume at (1 if nothing was loaded)
+//*         (throws runtime_error if the file can't be read all the way to the end)
+//*********************************************************************************************************************
+int LoadPreviousGame(string userName, vector<vector<int> >& allQuestions) {
+    string userInput = "?";
+    ifstream inFS;
+    int mathLevel = 1;   // data read from one line of the file
+    int leftNum = 0;
+    int mathSymbol = 0;  // stored in the file as an int (the character code)
+    int rightNum = 0;
+    int correctAns = 0;
+    int attempt = 0;
+    int lastLevel = 1;   // level of the last question loaded; the level we resume at
+
+    inFS.open(FILE_NAME);
+    if (!inFS.is_open()) {
+        cout << userName << ", it looks like you never played this game before." << endl;
+        cout << "Good luck, apprentice!" << endl;
+        cout << endl;
+        return lastLevel; // back to main
+    }
+
+    cout << userName << ", it looks like you played this game before." << endl;
+    userInput = YesNoQuestion("Would you like to load your previous game");
+
+    if (userInput == "n" || userInput == "no") {
+        inFS.close();
+        cout << "Load cancelled." << endl;
+        cout << endl;
+        return lastLevel; // back to main
+    }
+
+    cout << "Loading previous game. Please wait..." << endl;
+
+    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAns >> attempt) {
+        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAns, attempt});
+        lastLevel = mathLevel;
+    }
+
+    if (!inFS.eof()) { // the loop stopped before the end of the file, so something was wrong
+        inFS.close();
+        allQuestions.clear(); // don't keep a half-loaded game
+        throw runtime_error("Something went wrong with reading the " + FILE_NAME + " file.");
+    }
+    inFS.close();
+
+    cout << "" << allQuestions.size() << " questions loaded from " << FILE_NAME << endl;
+    cout << "Previous game loaded successfully." << endl;
+    cout << endl;
+    return lastLevel;
+} // end of LoadPreviousGame

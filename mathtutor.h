@@ -29,6 +29,7 @@ const char* const BAD_COLOR = "\033[91m";    // red: wrong answers
 
 void EnableAnsiColors(); // Prototype: Turns on color support in the Windows console
 void SaveCurrentGame(string userName, const vector<vector<int> >& allQuestions); // Prototype: Asks to save, then writes the 2D vector to the file
+int LoadPreviousGame(string userName, vector<vector<int> >& allQuestions); // Prototype: Asks to load, reads the file into the 2D vector, returns the level to resume at
 void DisplayGameIntro(); // Prototype: Displays Game intro such as jokes and asterix
 string GetUserName();// Prototype: Gets the Username and Returns it so we have it
 vector<int> GenerateRandomQuestions(int mathLevel);// Prototype: Generates random question using random
