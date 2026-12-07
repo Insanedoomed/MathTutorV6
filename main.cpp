@@ -24,6 +24,7 @@ Description: A wizard/magic themed math tutor for children
 #include <iostream> //required for cout and cin
 #include <ctime> // for time seeding
 #include <sstream> // ostringstream
+#include <stdexcept> // runtime_error, caught when saving fails
 #include "mathtutor.h"// Includes the prototypes so we can call the functions
 
 using namespace std; //sets standard namespace
@@ -32,12 +33,13 @@ using namespace std; //sets standard namespace
 int main() {
 
     EnableAnsiColors(); // must run first, before any input or output
+
     srand(time(0)); // Seed first; used to randomize the numeric operator (+,-,*,/)
 
     // used to store all the questions for a summary report
     vector<int> currentQuestion; // vector for the question we are on
 
-    vector<vector<int> > questions; // Vector for our tabel. Sets questions as a holder
+    vector<vector<int> > questions; // holds every question for the summary report and the save file
 
     //initializing variables
     int LevelRange = LEVEL_RANGE; // turns it into a variable that later is used to check for equality
@@ -46,7 +48,6 @@ int main() {
     int totalCorrect = 0; // Current number of Correct questions; used for later for leveling up
     int questionNumber = 0; // To know what question number you're on (resets to 1 after each level)
     int oldLevel = mathLevel; // remember the level before the check
-       // remember the level before the check;
 
     string border = " |" + string(BOX_INNER, '-') + "|"; // builds the box's top/bottom line: " |" + 40 dashes + "|"
     string userName; // User's name
@@ -84,11 +85,18 @@ int main() {
 
         getline(cin, userInput); // Clears user input
 
-        userInput = YesNoQuestion(userName + "Would you like a other question?");
+        userInput = YesNoQuestion(userName + ", would you like another question");
     } while (userInput == "y" || userInput == "yes"); // User's answer to the yes or no
 
 
     DisplaySummaryReport(questions);
+
+    try {
+        SaveCurrentGame(userName, questions); // asks the user, then writes the 2D vector to the file
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
 
     cout << "Keep Calm and do math!" << endl; // closing messages printed outside the box
     cout << "This is MathTutorV4, thanks for playing!" << endl;

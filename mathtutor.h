@@ -28,14 +28,14 @@ const char* const GOOD_COLOR = "\033[92m";   // green: correct answers
 const char* const BAD_COLOR = "\033[91m";    // red: wrong answers
 
 void EnableAnsiColors(); // Prototype: Turns on color support in the Windows console
-
+void SaveCurrentGame(string userName, const vector<vector<int> >& allQuestions); // Prototype: Asks to save, then writes the 2D vector to the file
 void DisplayGameIntro(); // Prototype: Displays Game intro such as jokes and asterix
 string GetUserName();// Prototype: Gets the Username and Returns it so we have it
 vector<int> GenerateRandomQuestions(int mathLevel);// Prototype: Generates random question using random
 int GetNumericValue();// Prototype: Handles user error. such as typing a character instead of a letter.
 bool GiveThreeAttempts(const string &userName, vector<int> &question,int questionNumber);// Prototype: Allows for 3 attempts for each question
 void CheckForLevelRangeChange(int &totalCorrect, int &totalIncorrect, int &mathLevel, int &levelRange);// Prototype: Determines if you will level down or not
-string YesNoQuestion(string question);// Prototype: A while true loop that asks if you want to play again if yes then it loops if no it ends
-void DisplaySummaryReport(const vector<vector<int>> &questions);// Prototype: A basic summaryReport of questions and attempts and answers.
+string YesNoQuestion(string question);// Prototype: Asks any yes/no question and keeps asking until the user enters y, yes, n or no
+void DisplaySummaryReport(const vector<vector<int> > &questions);// Prototype: A basic summaryReport of questions and attempts and answers.
 
 #endif// MATHTUTOR_H

@@ -12,6 +12,9 @@ and then it outputs an end of program message.
 #include <cctype> // Checks numbers and characters
 #include <cstdlib> // for srand and rand
 #include <iostream> //required for cout and cin
+#include <fstream> // ifstream and ofstream for saving/loading
+#include <sstream> // ostringstream
+#include <stdexcept> // runtime_error for file errors
 #include <limits> // for the use of numeric_limits
 #include <string> // for string data types
 #include <vector> // holds data
@@ -24,6 +27,7 @@ and then it outputs an end of program message.
 using namespace std;//sets standard namespace
 
 const int MAX_ATTEMPTS = 3; // Our max attempts; stays the same throughout program
+const string FILE_NAME = "mathtutor.txt";
 
 void boxLine(const string &text, int width, const char* color = "") {
     // the color is printed outside the padding so the escape codes don't break the box's width
@@ -119,14 +123,14 @@ int GetNumericValue() {
 } // end of loop that handles correct user data
 
 //*********************************************************************************************************************
-//* Asks if the user wants another question
-//* Params: string user's name
-// *Return: user's input (y, yes, n, no)
-// ********************************************************************************************************************
+//* Asks any yes/no question and keeps asking until the answer is valid
+//* Params: string question (the text shown to the user)
+//* Return: user's input (y, yes, n, no) in lowercase
+//*********************************************************************************************************************
 string YesNoQuestion(string question) {
     string userInput = "?";
     while (true) {
-        cout << TEXT_COLOR << "Would you like another question, Apprentice? (y=yes/n=no)" << RESET_COLOR << endl;
+        cout << TEXT_COLOR << question << " (y=yes | n=no): " << RESET_COLOR;
         cout << INPUT_COLOR;
         getline(cin, userInput);
         cout << RESET_COLOR;
@@ -139,9 +143,10 @@ string YesNoQuestion(string question) {
             userInput == "n" || userInput == "no") {
             return userInput;
         }
-        cout << BAD_COLOR << "Please enter y, yes, n, no" << RESET_COLOR << endl;
+        cout << BAD_COLOR << "Invalid input, please try again..." << RESET_COLOR << endl;
+        cout << endl;
     }
-} // End of AskToPlayAgain
+} // end of YesNoQuestion
 
 //*********************************************************************************************************************
 //* Display the summary report and grand totals
@@ -149,6 +154,10 @@ string YesNoQuestion(string question) {
 // *Return: N/A
 // ********************************************************************************************************************
 void DisplaySummaryReport(const vector<vector<int> > &questions) {
+    if (questions.empty()) {
+        return; // nothing to report, and this avoids dividing by zero below
+    }
+
     int mathLevel = 1; // level
     int leftNum = 0; // 1st number
     char mathSymbol; // {+, -, *, /}
@@ -423,6 +432,7 @@ vector<int> GenerateRandomQuestions(int mathLevel) {
     }
     return {mathLevel, leftNum, mathSymbol, rightNum, correctAns};
 } // end of GenerateRandomQuestions
+
 //*********************************************************************************************************************
 //* Turns on ANSI color support for the Windows console (does nothing on other systems)
 //* Params: none
@@ -448,3 +458,40 @@ void EnableAnsiColors() {
     }
 #endif
 } // end of EnableAnsiColors
+
+//*********************************************************************************************************************
+//* Asks the user if they want to save, then writes every question to FILE_NAME
+//* Params: string userName, const vector<vector<int> >& allQuestions
+//* Return: N/A (throws runtime_error if the file can't be opened)
+//*********************************************************************************************************************
+void SaveCurrentGame(string userName, const vector<vector<int> >& allQuestions) {
+    string userInput = "?";
+    ofstream outFS;
+
+    userInput = YesNoQuestion(userName + ", do you want to save your game");
+
+    if (userInput == "n" || userInput == "no") {
+        cout << "Save game cancelled." << endl;
+        return; // back to main
+    }
+
+    cout << "Saving game, please wait..." << endl;
+
+    outFS.open(FILE_NAME);
+    if (!outFS.is_open()) {
+        throw runtime_error("Could not open file " + FILE_NAME + " for writing.");
+    }
+
+    for (int i = 0; i < allQuestions.size(); i++) {
+        outFS << allQuestions.at(i).at(0) << " "   // level
+              << allQuestions.at(i).at(1) << " "   // left number
+              << allQuestions.at(i).at(2) << " "   // math symbol (stored as an int)
+              << allQuestions.at(i).at(3) << " "   // right number
+              << allQuestions.at(i).at(4) << " "   // correct answer
+              << allQuestions.at(i).at(5) << endl; // attempts (0 = incorrect)
+    }
+    outFS.close();
+
+    cout << "" << allQuestions.size() << " questions saved to " << FILE_NAME << endl;
+    cout << "Game saved successfully." << endl;
+} // end of SaveCurrentGame
